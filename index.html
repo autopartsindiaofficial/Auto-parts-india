@@ -3,11 +3,77 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="AutoParts India — Buy & Sell New and Used Auto Parts & Damaged Vehicles Across India. India’s Trusted Automotive Marketplace.">
-<title>AutoParts India | Auto Parts & Damaged Vehicle Marketplace</title>
+<meta name="description" content="Buy & Sell New and Used Auto Parts & Damaged Vehicles Across India.">
+<title>AutoParts India | India's Auto Parts Marketplace</title>
+<link rel="canonical" href="https://autopartsindiaofficial.github.io/Auto-parts-india/">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<meta name="razorpay-api-base" content="https://autoparts-india.ai.studio">
+
+<!-- OpenGraph / Telegram / Social Preview Metadata -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AutoParts India">
+<meta property="og:url" content="https://autopartsindiaofficial.github.io/Auto-parts-india/">
+<meta property="og:title" content="AutoParts India | India's Auto Parts Marketplace">
+<meta property="og:description" content="Buy & Sell New and Used Auto Parts & Damaged Vehicles Across India.">
+<meta property="og:image" content="https://autopartsindiaofficial.github.io/Auto-parts-india/assets/total-loss.png">
+<meta property="og:image:alt" content="AutoParts India — Auto Parts and Damaged Vehicle Marketplace">
+
+<!-- Twitter Card Metadata -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AutoParts India | India's Auto Parts Marketplace">
+<meta name="twitter:description" content="Buy & Sell New and Used Auto Parts & Damaged Vehicles Across India.">
+<meta name="twitter:image" content="https://autopartsindiaofficial.github.io/Auto-parts-india/assets/total-loss.png">
+
+<!-- Schema.org Structured Data (WebApplication) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AutoParts India",
+  "alternateName": "AutoParts India Marketplace",
+  "url": "https://autopartsindiaofficial.github.io/Auto-parts-india/",
+  "image": "https://autopartsindiaofficial.github.io/Auto-parts-india/assets/total-loss.png",
+  "applicationCategory": "ShoppingApplication",
+  "operatingSystem": "Web, Android",
+  "description": "Buy & Sell New and Used Auto Parts & Damaged Vehicles Across India.",
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "INR",
+    "lowPrice": "99",
+    "highPrice": "499"
+  },
+  "provider": {
+    "@type": "Organization",
+    "name": "AutoParts India",
+    "email": "autopartsindia7@gmail.com",
+    "url": "https://autopartsindiaofficial.github.io/Auto-parts-india/"
+  }
+}
+</script>
+
+<!-- Case-insensitive URL normalization for GitHub Pages -->
+<script>
+(function normalizeCanonicalPath() {
+  try {
+    if (window.location.hostname.toLowerCase() !== 'autopartsindiaofficial.github.io') return;
+    const match = window.location.pathname.match(/^\/auto-parts-india(\/.*)?$/i);
+    if (!match) return;
+    const suffix = match[1] || '/';
+    const safeSuffix = '/' + suffix.replace(/^\/+/, '');
+    const canonicalPath = '/Auto-parts-india' + safeSuffix;
+    if (window.location.pathname !== canonicalPath && window.history && window.history.replaceState) {
+      window.history.replaceState(null, '', canonicalPath + window.location.search + window.location.hash);
+    }
+  } catch (e) {
+    // Ignore history API restrictions
+  }
+})();
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
 <style>
 :root {
   --blue: #0066ff;
@@ -720,6 +786,480 @@ h1.hero-title .hero-orange {
   transform: translateY(-2px);
 }
 
+/* ================= 3B. DEALER SERVICES & RAZORPAY CHECKOUT ================= */
+.payments-section {
+  background: linear-gradient(180deg, #f5f9ff 0%, #ffffff 100%);
+  border-top: 1px solid #e6eef8;
+  border-bottom: 1px solid #e6eef8;
+  padding: 50px 0 54px;
+}
+
+.payments-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+
+.payments-secure-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #eaf3ff;
+  color: #0b418a;
+  border: 1px solid #cfe2ff;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.payments-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.plans-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.plans-grid-2x2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.plan-card {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  background: #ffffff;
+  border: 2px solid #e4ecf6;
+  border-radius: 18px;
+  padding: 18px 18px 16px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.plan-card:hover {
+  border-color: #93c0ff;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.plan-card.active {
+  border-color: var(--blue);
+  background: #f7faff;
+  box-shadow: 0 10px 28px rgba(0, 102, 255, 0.14);
+}
+
+.plan-card:focus-visible {
+  outline: 3px solid rgba(0, 102, 255, 0.35);
+  outline-offset: 2px;
+}
+
+.plan-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.plan-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 7px;
+  background: #eaf3ff;
+  color: var(--blue);
+  font-size: 11.5px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+
+.plan-card.active .plan-code {
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.plan-badge-popular {
+  background: #fff2e6;
+  color: #c25500;
+  border: 1px solid #ffd4ad;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.plan-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #cbd7e6;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 900;
+  color: transparent;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.plan-card.active .plan-check {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+.plan-price {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--navy);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.plan-title {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--navy);
+  line-height: 1.3;
+}
+
+.plan-desc {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.plan-card-full {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.plan-card-full-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.plan-card-full-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.checkout-panel {
+  background: #ffffff;
+  border: 1px solid #dce8f8;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: var(--shadow-md);
+}
+
+.checkout-summary-bar {
+  background: linear-gradient(135deg, #062148 0%, #0b418a 100%);
+  color: #ffffff;
+  border-radius: 14px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.checkout-summary-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: rgba(255, 255, 255, 0.78);
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.checkout-summary-name {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.25;
+}
+
+.checkout-summary-price {
+  font-size: 22px;
+  font-weight: 900;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.checkout-form {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-field label {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: var(--navy);
+}
+
+.form-field input {
+  width: 100%;
+  height: 44px;
+  padding: 0 13px;
+  border: 1.5px solid #d5e2f0;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  background: #fbfdff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-field input:focus {
+  outline: none;
+  border-color: var(--blue);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.14);
+}
+
+.input-prefix-wrap {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid #d5e2f0;
+  border-radius: 11px;
+  background: #fbfdff;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.input-prefix-wrap:focus-within {
+  border-color: var(--blue);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(0, 102, 255, 0.14);
+}
+
+.input-prefix {
+  padding: 0 12px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  background: #eef4fc;
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 13.5px;
+  border-right: 1px solid #d5e2f0;
+  flex-shrink: 0;
+}
+
+.input-prefix-wrap input {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.input-prefix-wrap input:focus {
+  box-shadow: none;
+}
+
+.field-hint {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.payment-status-box {
+  display: none;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.payment-status-box.show {
+  display: block;
+}
+
+.payment-status-box.error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.payment-status-box.info {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.payment-status-box.success {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
+}
+
+.btn-pay-razorpay {
+  width: 100%;
+  height: 48px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0066ff 0%, #0050cc 100%);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 8px 22px rgba(0, 102, 255, 0.28);
+  transition: all 0.2s ease;
+}
+
+.btn-pay-razorpay:hover:not(:disabled) {
+  background: linear-gradient(135deg, #0058dd 0%, #0042ad 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(0, 102, 255, 0.35);
+}
+
+.btn-pay-razorpay:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.checkout-methods-note {
+  font-size: 12px;
+  color: var(--text-muted);
+  text-align: center;
+  font-weight: 600;
+  margin-top: 2px;
+}
+
+.receipt-card {
+  display: none;
+  background: #f0fdf7;
+  border: 1.5px solid #86efac;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.receipt-card.show {
+  display: block;
+}
+
+.receipt-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.receipt-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #10b981;
+  color: #ffffff;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.receipt-title {
+  font-size: 16px;
+  font-weight: 900;
+  color: #065f46;
+}
+
+.receipt-sub {
+  font-size: 12.5px;
+  color: #047857;
+  font-weight: 600;
+}
+
+.receipt-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #ffffff;
+  border: 1px solid #d1fae5;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+.receipt-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.receipt-key {
+  color: var(--text-muted);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.receipt-val {
+  color: var(--navy);
+  font-weight: 800;
+  text-align: right;
+  word-break: break-all;
+}
+
+.btn-new-payment {
+  width: 100%;
+  height: 42px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1.5px solid #0066ff;
+  color: #0066ff;
+  font-weight: 800;
+  font-size: 13.5px;
+  transition: all 0.2s;
+}
+
+.btn-new-payment:hover {
+  background: #eff6ff;
+}
+
 /* ================= FOOTER ================= */
 footer {
   background: var(--navy-dark);
@@ -729,8 +1269,8 @@ footer {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 40px;
+  grid-template-columns: 1.35fr 0.9fr 1fr 1.1fr;
+  gap: 32px;
   margin-bottom: 40px;
 }
 
@@ -753,16 +1293,21 @@ footer {
   display: flex;
   flex-direction: column;
   gap: 10px;
+  align-items: flex-start;
 }
 
-.footer-links a {
+.footer-links a,
+.footer-policy-btn {
   color: #8fa7c4;
   font-size: 13.5px;
   font-weight: 600;
   transition: color 0.2s;
+  text-align: left;
+  padding: 0;
 }
 
-.footer-links a:hover { color: #ffffff; }
+.footer-links a:hover,
+.footer-policy-btn:hover { color: #ffffff; }
 
 .footer-bottom {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -770,13 +1315,161 @@ footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
   font-size: 13px;
   color: #728aa8;
+}
+
+.footer-bottom-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* ================= LEGAL POLICY MODAL ================= */
+.legal-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(6, 24, 46, 0.68);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.legal-modal-backdrop.open {
+  display: flex;
+}
+
+.legal-modal {
+  width: min(720px, 100%);
+  max-height: 86vh;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 24px 60px rgba(6, 24, 46, 0.32);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.legal-modal-head {
+  padding: 20px 24px;
+  background: linear-gradient(135deg, #062148 0%, #0b418a 100%);
+  color: #ffffff;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.legal-modal-title {
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.25;
+}
+
+.legal-modal-updated {
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.legal-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  font-size: 22px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+
+.legal-modal-close:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.legal-modal-body {
+  padding: 24px;
+  overflow-y: auto;
+  color: #1e293b;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.legal-modal-body h3 {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 18px 0 8px;
+}
+
+.legal-modal-body h3:first-child {
+  margin-top: 0;
+}
+
+.legal-modal-body p {
+  margin-bottom: 10px;
+}
+
+.legal-modal-body ul {
+  margin: 6px 0 12px 20px;
+}
+
+.legal-modal-body li {
+  margin-bottom: 6px;
+}
+
+.legal-support-box {
+  margin-top: 18px;
+  background: #eff6ff;
+  border-left: 4px solid var(--blue);
+  border-radius: 0 12px 12px 0;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  color: var(--navy);
+}
+
+.legal-support-box a {
+  color: var(--blue);
+  font-weight: 800;
+  text-decoration: underline;
+}
+
+.legal-modal-foot {
+  padding: 14px 24px;
+  border-top: 1px solid #e6eef8;
+  display: flex;
+  justify-content: flex-end;
+  background: #f8fafd;
+}
+
+.btn-modal-done {
+  background: var(--blue);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 800;
+  padding: 9px 20px;
+  border-radius: 10px;
+}
+
+.btn-modal-done:hover {
+  background: var(--blue-hover);
 }
 
 /* ================= RESPONSIVE ================= */
 @media (max-width: 1024px) {
   .listings-grid { grid-template-columns: repeat(2, 1fr); }
+  .payments-layout { grid-template-columns: 1fr; }
   .trust-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
 }
@@ -891,6 +1584,24 @@ footer {
     text-align: center;
   }
   
+  .plans-grid-2x2 {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-card-full {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .plan-card-full-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .checkout-panel {
+    padding: 18px;
+  }
+
   .trust-grid { grid-template-columns: 1fr; gap: 14px; }
   
   .app-cta-banner {
@@ -901,6 +1612,7 @@ footer {
   
   .footer-grid { grid-template-columns: 1fr; gap: 28px; }
   .footer-bottom { flex-direction: column; gap: 10px; text-align: center; }
+  .footer-bottom-links { justify-content: center; }
 }
 </style>
 </head>
@@ -918,6 +1630,7 @@ footer {
       <a href="#categories" data-i18n="nav_categories">Categories</a>
       <a href="#damaged" data-i18n="nav_damaged">Damaged Vehicles</a>
       <a href="#listings" data-i18n="nav_listings">Marketplace</a>
+      <a href="#payments" data-i18n="nav_payments">Payments</a>
       <a href="#about" data-i18n="nav_about">About</a>
       <a href="mailto:autopartsindia7@gmail.com?subject=AutoParts%20India%20Inquiry" data-i18n="nav_contact">Contact</a>
     </nav>
@@ -945,6 +1658,7 @@ footer {
     <a href="#categories" onclick="closeMobileNav()" data-i18n="nav_categories">Categories</a>
     <a href="#damaged" onclick="closeMobileNav()" data-i18n="nav_damaged">Damaged Vehicles</a>
     <a href="#listings" onclick="closeMobileNav()" data-i18n="nav_listings">Marketplace</a>
+    <a href="#payments" onclick="closeMobileNav()" data-i18n="nav_payments">Payments</a>
     <a href="#about" onclick="closeMobileNav()" data-i18n="nav_about">About</a>
     <a href="mailto:autopartsindia7@gmail.com?subject=AutoParts%20India%20Inquiry" onclick="closeMobileNav()" data-i18n="nav_contact">Contact</a>
     <a href="https://huggingface.co/autoparts/autoparts-india-apk/resolve/main/Auto_Parts_India.apk" download="Auto_Parts_India.apk" class="btn-hero-primary" style="margin-top:8px" onclick="closeMobileNav()">
@@ -1288,8 +2002,167 @@ footer {
     </div>
   </section>
 
+  <!-- 3B. DEALER SERVICES & ONLINE PAYMENT (RAZORPAY CHECKOUT) -->
+  <section class="section payments-section" id="payments">
+    <div class="container">
+      <div class="payments-head">
+        <div class="section-head" style="margin-bottom:0;">
+          <h2 data-i18n="pay_title">Dealer Services &amp; Online Payment</h2>
+          <p data-i18n="pay_subtitle">Select a verified AutoParts India plan or pay a custom order invoice securely via UPI, Cards, or NetBanking.</p>
+        </div>
+        <div class="payments-secure-tag">
+          <span>🔒</span>
+          <span>Secured by Razorpay · INR (₹)</span>
+        </div>
+      </div>
+
+      <div class="payments-layout">
+        <!-- Left: 5 Clickable Plan Cards (2x2 Grid + Full-width Custom Card) -->
+        <div class="plans-stack" role="radiogroup" aria-label="Select AutoParts India Service Plan">
+          <div class="plans-grid-2x2">
+            <!-- 01. Inquiry Booking ₹99 -->
+            <button type="button" class="plan-card" data-plan-id="inquiry_booking" aria-pressed="false">
+              <div>
+                <div class="plan-card-top">
+                  <span class="plan-code">01</span>
+                  <span class="plan-check" aria-hidden="true">✓</span>
+                </div>
+                <div class="plan-price" style="margin-top:10px;">₹99</div>
+                <div class="plan-title" style="margin-top:4px;">Parts &amp; Salvage Inquiry Booking</div>
+              </div>
+              <div class="plan-desc">Priority sourcing assistance for OEM, used spare parts, and salvage vehicle inquiries.</div>
+            </button>
+
+            <!-- 02. Dealer Access Pass ₹199 -->
+            <button type="button" class="plan-card" data-plan-id="dealer_pass" aria-pressed="false">
+              <div>
+                <div class="plan-card-top">
+                  <span class="plan-code">02</span>
+                  <span class="plan-check" aria-hidden="true">✓</span>
+                </div>
+                <div class="plan-price" style="margin-top:10px;">₹199</div>
+                <div class="plan-title" style="margin-top:4px;">Dealer Access Pass</div>
+              </div>
+              <div class="plan-desc">Direct access to verified salvage yards, dismantlers, and active auto parts listings.</div>
+            </button>
+
+            <!-- 03. Annual Pro Dealer Pass ₹299 (Popular · 1 Year) -->
+            <button type="button" class="plan-card active" data-plan-id="dealer_pro_299" aria-pressed="true">
+              <div>
+                <div class="plan-card-top">
+                  <span class="plan-code">03</span>
+                  <span class="plan-badge-popular">Popular · 1 Year</span>
+                  <span class="plan-check" aria-hidden="true">✓</span>
+                </div>
+                <div class="plan-price" style="margin-top:10px;">₹299</div>
+                <div class="plan-title" style="margin-top:4px;">Annual Pro Dealer Pass</div>
+              </div>
+              <div class="plan-desc">Full 1-year Pro Dealer membership with priority leads, unlimited inquiries, and verified status.</div>
+            </button>
+
+            <!-- 04. Featured Listing ₹499 -->
+            <button type="button" class="plan-card" data-plan-id="featured_listing" aria-pressed="false">
+              <div>
+                <div class="plan-card-top">
+                  <span class="plan-code">04</span>
+                  <span class="plan-check" aria-hidden="true">✓</span>
+                </div>
+                <div class="plan-price" style="margin-top:10px;">₹499</div>
+                <div class="plan-title" style="margin-top:4px;">Featured Vehicle / Parts Listing</div>
+              </div>
+              <div class="plan-desc">Boost your damaged vehicle or spare parts inventory to top marketplace visibility across India.</div>
+            </button>
+          </div>
+
+          <!-- 05. Custom Order / Invoice Payment (Full-width below 2x2 grid) -->
+          <button type="button" class="plan-card plan-card-full" data-plan-id="custom" aria-pressed="false">
+            <div class="plan-card-full-left">
+              <div class="plan-card-top" style="justify-content:flex-start;">
+                <span class="plan-code">05</span>
+                <span class="plan-title">Custom Order / Invoice Payment</span>
+              </div>
+              <div class="plan-desc">Pay an agreed booking token, spare parts order, or custom dealer invoice (₹1 to ₹5,00,000).</div>
+            </div>
+            <div class="plan-card-full-right">
+              <span class="plan-price" style="font-size:22px;">Custom ₹</span>
+              <span class="plan-check" aria-hidden="true">✓</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Right: Razorpay Checkout Form & Verified Receipt -->
+        <div class="checkout-panel">
+          <div class="checkout-summary-bar">
+            <div>
+              <div class="checkout-summary-label">Selected Service</div>
+              <div class="checkout-summary-name" id="selected-plan-name">Annual Pro Dealer Pass (1 Year)</div>
+            </div>
+            <div class="checkout-summary-price" id="selected-plan-price">₹299</div>
+          </div>
+
+          <form class="checkout-form" id="razorpay-checkout-form" novalidate>
+            <div class="form-field" id="custom-amount-group" style="display:none;">
+              <label for="pay-custom-amount">Custom Amount (INR) *</label>
+              <div class="input-prefix-wrap">
+                <span class="input-prefix">₹</span>
+                <input type="text" id="pay-custom-amount" name="customAmount" inputmode="numeric" autocomplete="off" placeholder="Enter whole rupees (1 - 500000)">
+              </div>
+              <span class="field-hint">Enter an integer amount between ₹1 and ₹5,00,000.</span>
+            </div>
+
+            <div class="form-field">
+              <label for="pay-full-name">Full Name *</label>
+              <input type="text" id="pay-full-name" name="fullName" required maxlength="100" autocomplete="name" placeholder="e.g. Rajesh Kumar">
+            </div>
+
+            <div class="form-field">
+              <label for="pay-email">Email Address *</label>
+              <input type="email" id="pay-email" name="email" required maxlength="120" autocomplete="email" placeholder="e.g. dealer@example.com">
+            </div>
+
+            <div class="form-field">
+              <label for="pay-phone">10-Digit Mobile Number *</label>
+              <div class="input-prefix-wrap">
+                <span class="input-prefix">+91</span>
+                <input type="tel" id="pay-phone" name="phone" required maxlength="10" inputmode="numeric" autocomplete="tel-national" placeholder="9876543210">
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="pay-reference">Vehicle / Part Reference (Optional)</label>
+              <input type="text" id="pay-reference" name="reference" maxlength="140" placeholder="e.g. Swift Dzire Bumper / Lot #402 / Invoice #108">
+            </div>
+
+            <div class="payment-status-box" id="payment-status-box" role="status" aria-live="polite"></div>
+
+            <button type="submit" class="btn-pay-razorpay" id="btn-pay-razorpay">
+              <span>Pay ₹299 with Razorpay</span>
+            </button>
+
+            <div class="checkout-methods-note">
+              UPI · RuPay / Visa / Mastercard · NetBanking · Verified Instant Receipt
+            </div>
+          </form>
+
+          <!-- Verified Payment Receipt (Rendered safely via textContent & createElement) -->
+          <div class="receipt-card" id="payment-receipt-card" aria-live="polite">
+            <div class="receipt-header">
+              <span class="receipt-icon" aria-hidden="true">✓</span>
+              <div>
+                <div class="receipt-title">Payment Verified Successfully</div>
+                <div class="receipt-sub">Save your payment reference or email autopartsindia7@gmail.com for support.</div>
+              </div>
+            </div>
+            <div class="receipt-rows" id="payment-receipt-rows"></div>
+            <button type="button" class="btn-new-payment" id="btn-reset-payment">Make Another Payment</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 4. SELL DAMAGED CAR STRIP -->
-  <div class="container">
+  <div class="container" style="margin-top:40px;">
     <div class="sell-car-strip">
       <div class="sell-car-left">
         <h3>Have a Damaged, Accidental, or Scrap Vehicle to Sell?</h3>
@@ -1376,8 +2249,18 @@ footer {
           <a href="#categories" data-i18n="nav_categories">Categories</a>
           <a href="#damaged" data-i18n="nav_damaged">Damaged Vehicles</a>
           <a href="#listings" data-i18n="nav_listings">Marketplace</a>
+          <a href="#payments" data-i18n="nav_payments">Payments</a>
           <a href="#about" data-i18n="nav_about">About Us</a>
-          <a href="privacy.html">Privacy Policy</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-title">Legal &amp; Policies</div>
+        <div class="footer-links">
+          <button type="button" class="footer-policy-btn" data-policy="privacy">Privacy Policy</button>
+          <button type="button" class="footer-policy-btn" data-policy="terms">Terms &amp; Conditions</button>
+          <button type="button" class="footer-policy-btn" data-policy="refund">Cancellation &amp; Refund Policy</button>
+          <button type="button" class="footer-policy-btn" data-policy="shipping">Shipping &amp; Delivery Policy</button>
         </div>
       </div>
 
@@ -1393,10 +2276,37 @@ footer {
 
     <div class="footer-bottom">
       <div>© 2026 AutoParts India. All rights reserved.</div>
-      <div><a href="privacy.html" style="color:#8fa7c4;">Privacy Policy</a> • <a href="mailto:autopartsindia7@gmail.com" style="color:#8fa7c4;">Contact Us</a></div>
+      <div class="footer-bottom-links">
+        <button type="button" class="footer-policy-btn" data-policy="privacy">Privacy Policy</button>
+        <span>•</span>
+        <button type="button" class="footer-policy-btn" data-policy="terms">Terms &amp; Conditions</button>
+        <span>•</span>
+        <button type="button" class="footer-policy-btn" data-policy="refund">Cancellation &amp; Refund</button>
+        <span>•</span>
+        <button type="button" class="footer-policy-btn" data-policy="shipping">Shipping &amp; Delivery</button>
+        <span>•</span>
+        <a href="mailto:autopartsindia7@gmail.com" style="color:#8fa7c4;">Contact Us</a>
+      </div>
     </div>
   </div>
 </footer>
+
+<!-- RAZORPAY COMPLIANCE LEGAL POLICY MODAL -->
+<div class="legal-modal-backdrop" id="legal-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" hidden>
+  <div class="legal-modal" role="document">
+    <div class="legal-modal-head">
+      <div>
+        <h2 class="legal-modal-title" id="legal-modal-title">Policy</h2>
+        <div class="legal-modal-updated" id="legal-modal-updated"></div>
+      </div>
+      <button type="button" class="legal-modal-close" id="legal-modal-close" aria-label="Close policy dialog">×</button>
+    </div>
+    <div class="legal-modal-body" id="legal-modal-body"></div>
+    <div class="legal-modal-foot">
+      <button type="button" class="btn-modal-done" id="legal-modal-done">Close</button>
+    </div>
+  </div>
+</div>
 
 <script>
 // Translations Dictionary: English & Hindi
@@ -1406,6 +2316,7 @@ const translations = {
     nav_categories: "Categories",
     nav_damaged: "Damaged Vehicles",
     nav_listings: "Marketplace",
+    nav_payments: "Payments",
     nav_about: "About",
     nav_contact: "Contact",
     btn_download_apk: "Download App",
@@ -1432,6 +2343,8 @@ const translations = {
     damaged_accident: "Accident Damaged",
     damaged_flood: "Flood Damaged",
     damaged_fire: "Fire Damaged",
+    pay_title: "Dealer Services & Online Payment",
+    pay_subtitle: "Select a verified AutoParts India plan or pay a custom order invoice securely via UPI, Cards, or NetBanking.",
     trust_1_title: "100% Genuine Parts",
     trust_1_sub: "Directly from verified sellers & yards",
     trust_2_title: "All-India Delivery",
@@ -1451,6 +2364,7 @@ const translations = {
     nav_categories: "कैटगरीज़",
     nav_damaged: "डैमेज्ड गाड़ियाँ",
     nav_listings: "मार्केटप्लेस",
+    nav_payments: "भुगतान",
     nav_about: "हमारे बारे में",
     nav_contact: "संपर्क",
     btn_download_apk: "डाउनलोड ऐप",
@@ -1477,6 +2391,8 @@ const translations = {
     damaged_accident: "एक्सीडेंट डैमेज्ड",
     damaged_flood: "बाढ़ प्रभावित",
     damaged_fire: "आग से डैमेज्ड",
+    pay_title: "डीलर सेवाएं और ऑनलाइन भुगतान",
+    pay_subtitle: "UPI, कार्ड या नेटबैंकिंग के माध्यम से AutoParts India प्लान चुनें या कस्टम ऑर्डर भुगतान करें।",
     trust_1_title: "100% असली पार्ट्स",
     trust_1_sub: "सीधे सत्यापित विक्रेताओं और यार्ड्स से",
     trust_2_title: "अखिल भारतीय डिलीवरी",
@@ -1555,6 +2471,633 @@ function initDownloadLinks() {
   });
 }
 initDownloadLinks();
+
+// ================= RAZORPAY CHECKOUT CONTROLLER =================
+(function initRazorpayCheckout() {
+  const FALLBACK_PLANS = {
+    inquiry_booking: { id: 'inquiry_booking', name: 'Parts & Salvage Inquiry Booking', amountInr: 99, type: 'fixed' },
+    dealer_pass: { id: 'dealer_pass', name: 'Dealer Access Pass', amountInr: 199, type: 'fixed' },
+    dealer_pro_299: { id: 'dealer_pro_299', name: 'Annual Pro Dealer Pass (1 Year)', amountInr: 299, type: 'fixed' },
+    featured_listing: { id: 'featured_listing', name: 'Featured Vehicle / Parts Listing', amountInr: 499, type: 'fixed' },
+    custom: { id: 'custom', name: 'Custom Order / Invoice Payment', amountInr: null, type: 'custom', minInr: 1, maxInr: 500000 }
+  };
+
+  let plansById = Object.assign({}, FALLBACK_PLANS);
+  let selectedPlanId = 'dealer_pro_299';
+  let gatewayConfig = { configured: null, keyId: null };
+  let isProcessing = false;
+
+  const planButtons = Array.from(document.querySelectorAll('.plan-card[data-plan-id]'));
+  const selectedNameEl = document.getElementById('selected-plan-name');
+  const selectedPriceEl = document.getElementById('selected-plan-price');
+  const customAmountGroup = document.getElementById('custom-amount-group');
+  const customAmountInput = document.getElementById('pay-custom-amount');
+  const fullNameInput = document.getElementById('pay-full-name');
+  const emailInput = document.getElementById('pay-email');
+  const phoneInput = document.getElementById('pay-phone');
+  const referenceInput = document.getElementById('pay-reference');
+  const checkoutForm = document.getElementById('razorpay-checkout-form');
+  const payBtn = document.getElementById('btn-pay-razorpay');
+  const statusBox = document.getElementById('payment-status-box');
+  const receiptCard = document.getElementById('payment-receipt-card');
+  const receiptRows = document.getElementById('payment-receipt-rows');
+  const resetPaymentBtn = document.getElementById('btn-reset-payment');
+
+  if (!checkoutForm || !payBtn) return;
+
+  function getApiBase() {
+    const host = (window.location.hostname || '').toLowerCase();
+    if (host === 'github.io' || host.endsWith('.github.io')) {
+      const meta = document.querySelector('meta[name="razorpay-api-base"]');
+      const metaVal = meta ? (meta.getAttribute('content') || '').trim().replace(/\/+$/, '') : '';
+      return metaVal || 'https://autoparts-india.ai.studio';
+    }
+    return '';
+  }
+
+  const API_BASE = getApiBase();
+
+  function formatInr(amount) {
+    if (typeof amount !== 'number' || !Number.isFinite(amount)) return 'Custom ₹';
+    return '₹' + amount.toLocaleString('en-IN');
+  }
+
+  function showStatus(type, message) {
+    if (!statusBox) return;
+    statusBox.className = 'payment-status-box show ' + type;
+    statusBox.textContent = message;
+  }
+
+  function clearStatus() {
+    if (!statusBox) return;
+    statusBox.className = 'payment-status-box';
+    statusBox.textContent = '';
+  }
+
+  function getActiveAmountLabel() {
+    const plan = plansById[selectedPlanId] || FALLBACK_PLANS[selectedPlanId];
+    if (!plan) return '';
+    if (plan.type === 'custom') {
+      const raw = (customAmountInput && customAmountInput.value || '').trim();
+      if (/^\d+$/.test(raw)) {
+        const val = Number.parseInt(raw, 10);
+        if (val >= 1 && val <= 500000) return formatInr(val);
+      }
+      return 'Custom ₹';
+    }
+    return formatInr(plan.amountInr);
+  }
+
+  function updatePayButtonLabel() {
+    if (!payBtn) return;
+    if (isProcessing) {
+      payBtn.textContent = 'Processing...';
+      payBtn.disabled = true;
+      return;
+    }
+    payBtn.disabled = false;
+    const plan = plansById[selectedPlanId] || FALLBACK_PLANS[selectedPlanId];
+    const amtLabel = getActiveAmountLabel();
+    if (plan && plan.type === 'custom' && amtLabel === 'Custom ₹') {
+      payBtn.textContent = 'Pay with Razorpay';
+    } else {
+      payBtn.textContent = 'Pay ' + amtLabel + ' with Razorpay';
+    }
+  }
+
+  function selectPlan(planId, focusCustom) {
+    if (!plansById[planId]) return;
+    selectedPlanId = planId;
+    const plan = plansById[planId];
+
+    planButtons.forEach(btn => {
+      const isSelected = btn.getAttribute('data-plan-id') === planId;
+      btn.classList.toggle('active', isSelected);
+      btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+    });
+
+    if (selectedNameEl) selectedNameEl.textContent = plan.name;
+    if (selectedPriceEl) selectedPriceEl.textContent = getActiveAmountLabel();
+
+    if (customAmountGroup) {
+      customAmountGroup.style.display = plan.type === 'custom' ? 'flex' : 'none';
+      if (plan.type === 'custom' && focusCustom && customAmountInput) {
+        customAmountInput.focus();
+      }
+    }
+
+    updatePayButtonLabel();
+    clearStatus();
+  }
+
+  planButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const planId = btn.getAttribute('data-plan-id');
+      selectPlan(planId, true);
+    });
+  });
+
+  if (customAmountInput) {
+    customAmountInput.addEventListener('input', () => {
+      customAmountInput.value = customAmountInput.value.replace(/[^\d]/g, '').slice(0, 6);
+      if (selectedPriceEl) selectedPriceEl.textContent = getActiveAmountLabel();
+      updatePayButtonLabel();
+    });
+  }
+
+  if (phoneInput) {
+    phoneInput.addEventListener('input', () => {
+      phoneInput.value = phoneInput.value.replace(/[^\d]/g, '').slice(0, 10);
+    });
+  }
+
+  function ensureRazorpaySdk() {
+    if (typeof window.Razorpay === 'function') {
+      return Promise.resolve(window.Razorpay);
+    }
+    return new Promise((resolve, reject) => {
+      const existing = document.querySelector('script[src="https://checkout.razorpay.com/v1/checkout.js"]');
+      if (existing) {
+        const timeout = setTimeout(() => reject(new Error('Razorpay Checkout SDK timed out. Please check your connection.')), 8000);
+        const poll = setInterval(() => {
+          if (typeof window.Razorpay === 'function') {
+            clearInterval(poll);
+            clearTimeout(timeout);
+            resolve(window.Razorpay);
+          }
+        }, 120);
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = 'https://checkout.razorpay.com/v1/checkout.js';
+      script.async = true;
+      script.onload = () => {
+        if (typeof window.Razorpay === 'function') {
+          resolve(window.Razorpay);
+        } else {
+          reject(new Error('Razorpay Checkout SDK failed to initialize.'));
+        }
+      };
+      script.onerror = () => reject(new Error('Unable to load Razorpay Checkout SDK.'));
+      document.head.appendChild(script);
+    });
+  }
+
+  function renderVerifiedReceipt(receiptData) {
+    if (!receiptCard || !receiptRows) return;
+    receiptRows.replaceChildren();
+
+    const formattedAmount =
+      typeof receiptData.amountInr === 'number'
+        ? formatInr(receiptData.amountInr) + ' ' + (receiptData.currency || 'INR')
+        : (receiptData.currency || 'INR');
+
+    const fields = [
+      ['Service', receiptData.service || 'AutoParts India Service'],
+      ['Payment ID', receiptData.paymentId || '—'],
+      ['Order ID', receiptData.orderId || '—'],
+      ['Amount Paid', formattedAmount],
+      ['Receipt', receiptData.receipt || '—']
+    ];
+
+    fields.forEach(([label, value]) => {
+      const row = document.createElement('div');
+      row.className = 'receipt-row';
+
+      const keyEl = document.createElement('span');
+      keyEl.className = 'receipt-key';
+      keyEl.textContent = label;
+
+      const valEl = document.createElement('span');
+      valEl.className = 'receipt-val';
+      valEl.textContent = value;
+
+      row.appendChild(keyEl);
+      row.appendChild(valEl);
+      receiptRows.appendChild(row);
+    });
+
+    checkoutForm.style.display = 'none';
+    receiptCard.classList.add('show');
+  }
+
+  if (resetPaymentBtn) {
+    resetPaymentBtn.addEventListener('click', () => {
+      receiptCard.classList.remove('show');
+      checkoutForm.style.display = 'flex';
+      clearStatus();
+      updatePayButtonLabel();
+    });
+  }
+
+  async function loadGatewayBootstrap() {
+    try {
+      const [cfgRes, plansRes] = await Promise.all([
+        fetch(API_BASE + '/api/razorpay/config', { method: 'GET' }),
+        fetch(API_BASE + '/api/razorpay/plans', { method: 'GET' })
+      ]);
+
+      if (cfgRes.ok) {
+        const cfg = await cfgRes.json();
+        gatewayConfig = {
+          configured: Boolean(cfg && cfg.configured),
+          keyId: cfg && cfg.keyId ? cfg.keyId : null
+        };
+      }
+
+      if (plansRes.ok) {
+        const data = await plansRes.json();
+        if (data && Array.isArray(data.plans)) {
+          data.plans.forEach(p => {
+            if (p && p.id) plansById[p.id] = p;
+          });
+          selectPlan(selectedPlanId, false);
+        }
+      }
+    } catch {
+      // Fallback plans stay active; submission will surface clear message if API is unreachable
+    }
+  }
+
+  checkoutForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (isProcessing) return;
+    clearStatus();
+
+    const fullName = (fullNameInput.value || '').trim();
+    const email = (emailInput.value || '').trim();
+    const phone = (phoneInput.value || '').replace(/[\s-]/g, '');
+    const reference = (referenceInput.value || '').trim();
+    const plan = plansById[selectedPlanId] || FALLBACK_PLANS[selectedPlanId];
+
+    if (fullName.length < 2) {
+      showStatus('error', 'Please enter your full name (at least 2 characters).');
+      fullNameInput.focus();
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      showStatus('error', 'Please enter a valid email address.');
+      emailInput.focus();
+      return;
+    }
+
+    if (!/^[6-9]\d{9}$/.test(phone)) {
+      showStatus('error', 'Please enter a valid 10-digit Indian mobile number starting with 6-9.');
+      phoneInput.focus();
+      return;
+    }
+
+    const payload = {
+      fullName,
+      email,
+      phone,
+      planId: selectedPlanId,
+      reference
+    };
+
+    if (plan && plan.type === 'custom') {
+      const rawCustom = (customAmountInput.value || '').trim();
+      if (!/^\d+$/.test(rawCustom)) {
+        showStatus('error', 'Please enter a whole rupee amount between ₹1 and ₹5,00,000.');
+        customAmountInput.focus();
+        return;
+      }
+      const rupees = Number.parseInt(rawCustom, 10);
+      if (rupees < 1 || rupees > 500000) {
+        showStatus('error', 'Custom payment amount must be between ₹1 and ₹5,00,000.');
+        customAmountInput.focus();
+        return;
+      }
+      payload.customAmount = rupees;
+    }
+
+    isProcessing = true;
+    updatePayButtonLabel();
+    showStatus('info', 'Creating secure Razorpay order...');
+
+    try {
+      const orderRes = await fetch(API_BASE + '/api/razorpay/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+
+      const orderData = await orderRes.json().catch(() => ({}));
+      if (!orderRes.ok || !orderData.orderId || !orderData.keyId) {
+        throw new Error(orderData.error || 'Unable to create Razorpay order. Please try again.');
+      }
+
+      const RazorpayCtor = await ensureRazorpaySdk();
+      clearStatus();
+
+      const rzpOptions = {
+        key: orderData.keyId,
+        amount: orderData.amount,
+        currency: orderData.currency || 'INR',
+        name: 'AutoParts India',
+        description: orderData.service || plan.name,
+        order_id: orderData.orderId,
+        prefill: {
+          name: orderData.prefill ? orderData.prefill.name : fullName,
+          email: orderData.prefill ? orderData.prefill.email : email,
+          contact: orderData.prefill ? orderData.prefill.contact : phone
+        },
+        notes: {
+          planId: orderData.planId || selectedPlanId,
+          reference: reference || 'None'
+        },
+        theme: {
+          color: '#0066ff'
+        },
+        handler: async function (response) {
+          showStatus('info', 'Verifying payment signature with AutoParts India server...');
+          try {
+            const verifyRes = await fetch(API_BASE + '/api/razorpay/verify-payment', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                razorpay_order_id: response.razorpay_order_id,
+                razorpay_payment_id: response.razorpay_payment_id,
+                razorpay_signature: response.razorpay_signature
+              })
+            });
+
+            const verifyData = await verifyRes.json().catch(() => ({}));
+            if (!verifyRes.ok || !verifyData.verified) {
+              throw new Error(verifyData.error || 'Payment verification failed. Contact autopartsindia7@gmail.com.');
+            }
+
+            clearStatus();
+            renderVerifiedReceipt({
+              service: verifyData.service || orderData.service,
+              paymentId: verifyData.paymentId || response.razorpay_payment_id,
+              orderId: verifyData.orderId || response.razorpay_order_id,
+              amountInr: typeof verifyData.amountInr === 'number' ? verifyData.amountInr : orderData.amountInr,
+              currency: verifyData.currency || orderData.currency || 'INR',
+              receipt: verifyData.receipt || orderData.receipt
+            });
+          } catch (verifyErr) {
+            showStatus('error', verifyErr.message || 'Verification failed. Contact autopartsindia7@gmail.com.');
+          } finally {
+            isProcessing = false;
+            updatePayButtonLabel();
+          }
+        },
+        modal: {
+          ondismiss: function () {
+            isProcessing = false;
+            updatePayButtonLabel();
+            showStatus('info', 'Payment window closed before completion. You can retry anytime.');
+          }
+        }
+      };
+
+      const rzp = new RazorpayCtor(rzpOptions);
+      rzp.on('payment.failed', function (failEvent) {
+        isProcessing = false;
+        updatePayButtonLabel();
+        const reason =
+          failEvent && failEvent.error && failEvent.error.description
+            ? failEvent.error.description
+            : 'Payment could not be completed. Please try again or contact autopartsindia7@gmail.com.';
+        showStatus('error', reason);
+      });
+      rzp.open();
+    } catch (err) {
+      isProcessing = false;
+      updatePayButtonLabel();
+      showStatus('error', err.message || 'Unable to start Razorpay checkout. Please try again.');
+    }
+  });
+
+  selectPlan('dealer_pro_299', false);
+  loadGatewayBootstrap();
+})();
+
+// ================= RAZORPAY COMPLIANCE LEGAL POLICY MODALS =================
+(function initLegalPolicyModals() {
+  const SUPPORT_EMAIL = 'autopartsindia7@gmail.com';
+
+  const LEGAL_POLICIES = {
+    privacy: {
+      title: 'Privacy Policy',
+      updated: 'Effective Date: October 2026 · AutoParts India',
+      sections: [
+        {
+          heading: '1. Information We Collect',
+          paragraphs: [
+            'AutoParts India collects only the details needed to deliver our automotive parts marketplace, damaged vehicle listing platform, and dealer payment services.'
+          ],
+          bullets: [
+            'Contact details: Full name, email address, 10-digit Indian mobile number, and optional vehicle or part inquiry reference.',
+            'Listing details: Vehicle make, model, damage category, spare part specifications, and photographs uploaded by sellers.',
+            'Payment references: Razorpay Order ID, Payment ID, service plan selected, and verification status. AutoParts India does not store card numbers, CVV, UPI PINs, or banking passwords.'
+          ]
+        },
+        {
+          heading: '2. Payment Processing & Security',
+          paragraphs: [
+            'All online payments on AutoParts India are processed securely through Razorpay Software Private Limited (PCI-DSS compliant). Payment signatures are verified server-side before issuing your receipt.'
+          ]
+        },
+        {
+          heading: '3. Data Usage & Protection',
+          paragraphs: [
+            'We use your information to activate dealer passes, connect verified buyers with salvage yards and dismantlers, process booking inquiries, and provide customer support. We never sell your personal information to third-party advertisers.'
+          ]
+        },
+        {
+          heading: '4. Data Access & Deletion Requests',
+          paragraphs: [
+            'You may request access to, correction of, or deletion of your personal data at any time by writing to our support team at autopartsindia7@gmail.com.'
+          ]
+        }
+      ]
+    },
+    terms: {
+      title: 'Terms & Conditions',
+      updated: 'Effective Date: October 2026 · AutoParts India',
+      sections: [
+        {
+          heading: '1. Platform Overview',
+          paragraphs: [
+            'AutoParts India operates a digital marketplace connecting vehicle owners, repair workshops, auto dismantlers, and salvage buyers across India for new/used OEM spare parts and damaged vehicles.'
+          ]
+        },
+        {
+          heading: '2. Dealer Services & Payments',
+          bullets: [
+            'Inquiry Booking (₹99), Dealer Access Pass (₹199), Annual Pro Dealer Pass (₹299 / 1 Year), Featured Listing (₹499), and Custom Order / Invoice Payments (₹1 – ₹5,00,000) are billed in Indian Rupees (INR).',
+            'Users must provide accurate full name, email address, and valid 10-digit Indian mobile number while completing checkout.',
+            'Fraudulent listings, misrepresented vehicle documents, or unauthorized chargebacks may lead to immediate suspension of dealer access.'
+          ]
+        },
+        {
+          heading: '3. Buyer & Seller Responsibility',
+          paragraphs: [
+            'Buyers and sellers are responsible for verifying part compatibility, vehicle RC/NOC documentation, physical inspection, and local RTO transfer compliance before finalizing high-value vehicle purchases.'
+          ]
+        },
+        {
+          heading: '4. Governing Law & Support',
+          paragraphs: [
+            'These Terms & Conditions are governed by the laws of India. For any disputes, billing clarifications, or account support, write to autopartsindia7@gmail.com.'
+          ]
+        }
+      ]
+    },
+    refund: {
+      title: 'Cancellation & Refund Policy',
+      updated: 'Effective Date: October 2026 · AutoParts India',
+      sections: [
+        {
+          heading: '1. Digital Dealer Passes & Listing Services',
+          paragraphs: [
+            'Dealer Access Passes (₹199), Annual Pro Dealer Passes (₹299), Inquiry Bookings (₹99), and Featured Listings (₹499) are activated promptly after payment verification. Once a digital pass or featured listing is activated and utilized, cancellations are generally not eligible for refund.'
+          ]
+        },
+        {
+          heading: '2. Eligible Refund Scenarios',
+          bullets: [
+            'Duplicate payment debited for the same order or service plan.',
+            'Payment deducted from your bank/UPI account but the order failed to verify or service was not delivered within 48 hours.',
+            'Cancellation of a custom spare parts order requested before dispatch confirmation from the seller/yard.'
+          ]
+        },
+        {
+          heading: '3. Refund Request & Timeline',
+          paragraphs: [
+            'To request a cancellation or refund, email autopartsindia7@gmail.com within 7 days of the transaction with your Razorpay Payment ID, Order ID, registered mobile number, and reason for request.',
+            'Approved refunds are initiated within 2–3 business days and credited back to the original payment method (UPI, card, or bank account) within 5–7 business days depending on your bank.'
+          ]
+        }
+      ]
+    },
+    shipping: {
+      title: 'Shipping & Delivery Policy',
+      updated: 'Effective Date: October 2026 · AutoParts India',
+      sections: [
+        {
+          heading: '1. Digital Services & Passes (Instant Delivery)',
+          paragraphs: [
+            'Inquiry Bookings, Dealer Access Passes, Annual Pro Dealer Passes, and Featured Listing upgrades are digital services. Upon successful Razorpay payment verification, a digital receipt is generated immediately and activation is completed within 0–24 hours via email/phone confirmation.'
+          ]
+        },
+        {
+          heading: '2. Physical Auto Parts & Custom Orders',
+          bullets: [
+            'Dispatch Timeline: Verified spare parts orders are typically inspected, packed, and dispatched within 2–4 business days from the respective seller or dismantling yard.',
+            'Delivery Coverage: Pan-India shipping via trusted surface transport, parcel carriers, and automotive logistics partners (estimated 3–10 business days depending on city and part weight).',
+            'Heavy Assemblies & Damaged Vehicles: Engines, gearboxes, body shells, and total-loss/salvage vehicles are shipped via dedicated transport carriers or buyer-arranged pickup as agreed in the order reference.'
+          ]
+        },
+        {
+          heading: '3. Tracking & Transit Support',
+          paragraphs: [
+            'Dispatch details and transport receipts are shared to your registered email and mobile number. For shipment status or transit assistance, contact autopartsindia7@gmail.com.'
+          ]
+        }
+      ]
+    }
+  };
+
+  const backdrop = document.getElementById('legal-modal-backdrop');
+  const titleEl = document.getElementById('legal-modal-title');
+  const updatedEl = document.getElementById('legal-modal-updated');
+  const bodyEl = document.getElementById('legal-modal-body');
+  const closeBtn = document.getElementById('legal-modal-close');
+  const doneBtn = document.getElementById('legal-modal-done');
+  let lastTriggerEl = null;
+
+  if (!backdrop || !titleEl || !updatedEl || !bodyEl) return;
+
+  function renderPolicyModal(policyKey, triggerEl) {
+    const policy = LEGAL_POLICIES[policyKey];
+    if (!policy) return;
+    lastTriggerEl = triggerEl || null;
+
+    titleEl.textContent = policy.title;
+    updatedEl.textContent = policy.updated;
+    bodyEl.replaceChildren();
+
+    policy.sections.forEach(sec => {
+      const h3 = document.createElement('h3');
+      h3.textContent = sec.heading;
+      bodyEl.appendChild(h3);
+
+      if (Array.isArray(sec.paragraphs)) {
+        sec.paragraphs.forEach(text => {
+          const p = document.createElement('p');
+          p.textContent = text;
+          bodyEl.appendChild(p);
+        });
+      }
+
+      if (Array.isArray(sec.bullets)) {
+        const ul = document.createElement('ul');
+        sec.bullets.forEach(item => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          ul.appendChild(li);
+        });
+        bodyEl.appendChild(ul);
+      }
+    });
+
+    // Support contact box in every policy modal
+    const supportBox = document.createElement('div');
+    supportBox.className = 'legal-support-box';
+
+    const strong = document.createElement('strong');
+    strong.textContent = 'AutoParts India Support: ';
+    supportBox.appendChild(strong);
+
+    const prefix = document.createTextNode('For questions regarding this policy, billing, or orders, email ');
+    supportBox.appendChild(prefix);
+
+    const mailLink = document.createElement('a');
+    mailLink.href = 'mailto:' + SUPPORT_EMAIL;
+    mailLink.textContent = SUPPORT_EMAIL;
+    supportBox.appendChild(mailLink);
+
+    bodyEl.appendChild(supportBox);
+
+    backdrop.hidden = false;
+    backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closePolicyModal() {
+    backdrop.classList.remove('open');
+    backdrop.hidden = true;
+    document.body.style.overflow = '';
+    if (lastTriggerEl && typeof lastTriggerEl.focus === 'function') {
+      lastTriggerEl.focus();
+    }
+  }
+
+  document.querySelectorAll('[data-policy]').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      const key = el.getAttribute('data-policy');
+      renderPolicyModal(key, el);
+    });
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closePolicyModal);
+  if (doneBtn) doneBtn.addEventListener('click', closePolicyModal);
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) closePolicyModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && backdrop.classList.contains('open')) {
+      closePolicyModal();
+    }
+  });
+})();
 </script>
 </body>
 </html>

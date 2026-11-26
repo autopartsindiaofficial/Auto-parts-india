@@ -58,18 +58,6 @@ const PAYMENT_PLANS = Object.freeze({
     type: 'fixed',
     badge: null,
     description: 'Boost your damaged vehicle or spare parts inventory to top marketplace visibility across India.'
-  }),
-  custom: Object.freeze({
-    id: 'custom',
-    code: '05',
-    name: 'Custom Order / Invoice Payment',
-    amountInr: null,
-    amountPaise: null,
-    minInr: 1,
-    maxInr: 500000,
-    type: 'custom',
-    badge: 'Custom ₹',
-    description: 'Pay an agreed booking token, spare parts order, or custom invoice (₹1 to ₹5,00,000).'
   })
 });
 
@@ -98,7 +86,10 @@ function getRazorpayCredentials() {
 
 function parseConfiguredAllowedOrigins() {
   const raw = process.env.ALLOWED_ORIGINS || '';
-  const origins = new Set(['https://autoparts-india.ai.studio']);
+  const origins = new Set([
+    'https://autoparts-india.ai.studio',
+    'https://chatmate-payment-backend-189791953107.us-west1.run.app'
+  ]);
   for (const entry of raw.split(',')) {
     const trimmed = entry.trim();
     if (!trimmed) continue;
@@ -333,26 +324,8 @@ app.post('/api/razorpay/create-order', razorpayJsonParser, async (req, res) => {
   }
 
   const plan = PAYMENT_PLANS[planId];
-  let amountInr;
-  let amountPaise;
-
-  if (plan.type === 'custom') {
-    const rawCustom = body.customAmount;
-    const isStringInt = typeof rawCustom === 'string' && /^\d+$/.test(rawCustom.trim());
-    const isNumInt = typeof rawCustom === 'number' && Number.isInteger(rawCustom);
-    if (!isStringInt && !isNumInt) {
-      return res.status(400).json({ error: 'Custom amount must be a whole rupee amount between ₹1 and ₹5,00,000.' });
-    }
-    const parsedRupees = isNumInt ? rawCustom : Number.parseInt(rawCustom.trim(), 10);
-    if (!Number.isInteger(parsedRupees) || parsedRupees < 1 || parsedRupees > 500000) {
-      return res.status(400).json({ error: 'Custom amount must be between ₹1 and ₹5,00,000.' });
-    }
-    amountInr = parsedRupees;
-    amountPaise = parsedRupees * 100;
-  } else {
-    amountInr = plan.amountInr;
-    amountPaise = plan.amountPaise;
-  }
+  const amountInr = plan.amountInr;
+  const amountPaise = plan.amountPaise;
 
   const receipt = `ap_${Date.now().toString(36)}_${crypto.randomBytes(4).toString('hex')}`;
   const authHeader = `Basic ${Buffer.from(`${keyId}:${keySecret}`).toString('base64')}`;

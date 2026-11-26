@@ -7,7 +7,7 @@
 <title>AutoParts India | India's Auto Parts Marketplace</title>
 <link rel="canonical" href="https://autopartsindiaofficial.github.io/Auto-parts-india/">
 <link rel="icon" href="favicon.ico" type="image/x-icon">
-<meta name="razorpay-api-base" content="https://autoparts-india.ai.studio">
+<meta name="razorpay-api-base" content="https://chatmate-payment-backend-189791953107.us-west1.run.app">
 
 <!-- OpenGraph / Telegram / Social Preview Metadata -->
 <meta property="og:type" content="website">
@@ -2008,7 +2008,7 @@ footer {
       <div class="payments-head">
         <div class="section-head" style="margin-bottom:0;">
           <h2 data-i18n="pay_title">Dealer Services &amp; Online Payment</h2>
-          <p data-i18n="pay_subtitle">Select a verified AutoParts India plan or pay a custom order invoice securely via UPI, Cards, or NetBanking.</p>
+          <p data-i18n="pay_subtitle">Select a verified AutoParts India service plan and pay securely via UPI, Cards, or NetBanking.</p>
         </div>
         <div class="payments-secure-tag">
           <span>🔒</span>
@@ -2017,7 +2017,7 @@ footer {
       </div>
 
       <div class="payments-layout">
-        <!-- Left: 5 Clickable Plan Cards (2x2 Grid + Full-width Custom Card) -->
+        <!-- Left: 4 Fixed Clickable Plan Cards (2x2 Grid) -->
         <div class="plans-stack" role="radiogroup" aria-label="Select AutoParts India Service Plan">
           <div class="plans-grid-2x2">
             <!-- 01. Inquiry Booking ₹99 -->
@@ -2073,21 +2073,6 @@ footer {
               <div class="plan-desc">Boost your damaged vehicle or spare parts inventory to top marketplace visibility across India.</div>
             </button>
           </div>
-
-          <!-- 05. Custom Order / Invoice Payment (Full-width below 2x2 grid) -->
-          <button type="button" class="plan-card plan-card-full" data-plan-id="custom" aria-pressed="false">
-            <div class="plan-card-full-left">
-              <div class="plan-card-top" style="justify-content:flex-start;">
-                <span class="plan-code">05</span>
-                <span class="plan-title">Custom Order / Invoice Payment</span>
-              </div>
-              <div class="plan-desc">Pay an agreed booking token, spare parts order, or custom dealer invoice (₹1 to ₹5,00,000).</div>
-            </div>
-            <div class="plan-card-full-right">
-              <span class="plan-price" style="font-size:22px;">Custom ₹</span>
-              <span class="plan-check" aria-hidden="true">✓</span>
-            </div>
-          </button>
         </div>
 
         <!-- Right: Razorpay Checkout Form & Verified Receipt -->
@@ -2101,15 +2086,6 @@ footer {
           </div>
 
           <form class="checkout-form" id="razorpay-checkout-form" novalidate>
-            <div class="form-field" id="custom-amount-group" style="display:none;">
-              <label for="pay-custom-amount">Custom Amount (INR) *</label>
-              <div class="input-prefix-wrap">
-                <span class="input-prefix">₹</span>
-                <input type="text" id="pay-custom-amount" name="customAmount" inputmode="numeric" autocomplete="off" placeholder="Enter whole rupees (1 - 500000)">
-              </div>
-              <span class="field-hint">Enter an integer amount between ₹1 and ₹5,00,000.</span>
-            </div>
-
             <div class="form-field">
               <label for="pay-full-name">Full Name *</label>
               <input type="text" id="pay-full-name" name="fullName" required maxlength="100" autocomplete="name" placeholder="e.g. Rajesh Kumar">
@@ -2130,7 +2106,7 @@ footer {
 
             <div class="form-field">
               <label for="pay-reference">Vehicle / Part Reference (Optional)</label>
-              <input type="text" id="pay-reference" name="reference" maxlength="140" placeholder="e.g. Swift Dzire Bumper / Lot #402 / Invoice #108">
+              <input type="text" id="pay-reference" name="reference" maxlength="140" placeholder="e.g. Swift Dzire Bumper / Lot #402">
             </div>
 
             <div class="payment-status-box" id="payment-status-box" role="status" aria-live="polite"></div>
@@ -2344,7 +2320,7 @@ const translations = {
     damaged_flood: "Flood Damaged",
     damaged_fire: "Fire Damaged",
     pay_title: "Dealer Services & Online Payment",
-    pay_subtitle: "Select a verified AutoParts India plan or pay a custom order invoice securely via UPI, Cards, or NetBanking.",
+    pay_subtitle: "Select a verified AutoParts India service plan and pay securely via UPI, Cards, or NetBanking.",
     trust_1_title: "100% Genuine Parts",
     trust_1_sub: "Directly from verified sellers & yards",
     trust_2_title: "All-India Delivery",
@@ -2392,7 +2368,7 @@ const translations = {
     damaged_flood: "बाढ़ प्रभावित",
     damaged_fire: "आग से डैमेज्ड",
     pay_title: "डीलर सेवाएं और ऑनलाइन भुगतान",
-    pay_subtitle: "UPI, कार्ड या नेटबैंकिंग के माध्यम से AutoParts India प्लान चुनें या कस्टम ऑर्डर भुगतान करें।",
+    pay_subtitle: "UPI, कार्ड या नेटबैंकिंग के माध्यम से AutoParts India सेवा प्लान चुनें और सुरक्षित भुगतान करें।",
     trust_1_title: "100% असली पार्ट्स",
     trust_1_sub: "सीधे सत्यापित विक्रेताओं और यार्ड्स से",
     trust_2_title: "अखिल भारतीय डिलीवरी",
@@ -2478,8 +2454,7 @@ initDownloadLinks();
     inquiry_booking: { id: 'inquiry_booking', name: 'Parts & Salvage Inquiry Booking', amountInr: 99, type: 'fixed' },
     dealer_pass: { id: 'dealer_pass', name: 'Dealer Access Pass', amountInr: 199, type: 'fixed' },
     dealer_pro_299: { id: 'dealer_pro_299', name: 'Annual Pro Dealer Pass (1 Year)', amountInr: 299, type: 'fixed' },
-    featured_listing: { id: 'featured_listing', name: 'Featured Vehicle / Parts Listing', amountInr: 499, type: 'fixed' },
-    custom: { id: 'custom', name: 'Custom Order / Invoice Payment', amountInr: null, type: 'custom', minInr: 1, maxInr: 500000 }
+    featured_listing: { id: 'featured_listing', name: 'Featured Vehicle / Parts Listing', amountInr: 499, type: 'fixed' }
   };
 
   let plansById = Object.assign({}, FALLBACK_PLANS);
@@ -2490,8 +2465,6 @@ initDownloadLinks();
   const planButtons = Array.from(document.querySelectorAll('.plan-card[data-plan-id]'));
   const selectedNameEl = document.getElementById('selected-plan-name');
   const selectedPriceEl = document.getElementById('selected-plan-price');
-  const customAmountGroup = document.getElementById('custom-amount-group');
-  const customAmountInput = document.getElementById('pay-custom-amount');
   const fullNameInput = document.getElementById('pay-full-name');
   const emailInput = document.getElementById('pay-email');
   const phoneInput = document.getElementById('pay-phone');
@@ -2510,7 +2483,7 @@ initDownloadLinks();
     if (host === 'github.io' || host.endsWith('.github.io')) {
       const meta = document.querySelector('meta[name="razorpay-api-base"]');
       const metaVal = meta ? (meta.getAttribute('content') || '').trim().replace(/\/+$/, '') : '';
-      return metaVal || 'https://autoparts-india.ai.studio';
+      return metaVal || 'https://chatmate-payment-backend-189791953107.us-west1.run.app';
     }
     return '';
   }
@@ -2518,7 +2491,7 @@ initDownloadLinks();
   const API_BASE = getApiBase();
 
   function formatInr(amount) {
-    if (typeof amount !== 'number' || !Number.isFinite(amount)) return 'Custom ₹';
+    if (typeof amount !== 'number' || !Number.isFinite(amount)) return '₹0';
     return '₹' + amount.toLocaleString('en-IN');
   }
 
@@ -2537,14 +2510,6 @@ initDownloadLinks();
   function getActiveAmountLabel() {
     const plan = plansById[selectedPlanId] || FALLBACK_PLANS[selectedPlanId];
     if (!plan) return '';
-    if (plan.type === 'custom') {
-      const raw = (customAmountInput && customAmountInput.value || '').trim();
-      if (/^\d+$/.test(raw)) {
-        const val = Number.parseInt(raw, 10);
-        if (val >= 1 && val <= 500000) return formatInr(val);
-      }
-      return 'Custom ₹';
-    }
     return formatInr(plan.amountInr);
   }
 
@@ -2556,16 +2521,10 @@ initDownloadLinks();
       return;
     }
     payBtn.disabled = false;
-    const plan = plansById[selectedPlanId] || FALLBACK_PLANS[selectedPlanId];
-    const amtLabel = getActiveAmountLabel();
-    if (plan && plan.type === 'custom' && amtLabel === 'Custom ₹') {
-      payBtn.textContent = 'Pay with Razorpay';
-    } else {
-      payBtn.textContent = 'Pay ' + amtLabel + ' with Razorpay';
-    }
+    payBtn.textContent = 'Pay ' + getActiveAmountLabel() + ' with Razorpay';
   }
 
-  function selectPlan(planId, focusCustom) {
+  function selectPlan(planId) {
     if (!plansById[planId]) return;
     selectedPlanId = planId;
     const plan = plansById[planId];
@@ -2579,13 +2538,6 @@ initDownloadLinks();
     if (selectedNameEl) selectedNameEl.textContent = plan.name;
     if (selectedPriceEl) selectedPriceEl.textContent = getActiveAmountLabel();
 
-    if (customAmountGroup) {
-      customAmountGroup.style.display = plan.type === 'custom' ? 'flex' : 'none';
-      if (plan.type === 'custom' && focusCustom && customAmountInput) {
-        customAmountInput.focus();
-      }
-    }
-
     updatePayButtonLabel();
     clearStatus();
   }
@@ -2593,17 +2545,9 @@ initDownloadLinks();
   planButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       const planId = btn.getAttribute('data-plan-id');
-      selectPlan(planId, true);
+      selectPlan(planId);
     });
   });
-
-  if (customAmountInput) {
-    customAmountInput.addEventListener('input', () => {
-      customAmountInput.value = customAmountInput.value.replace(/[^\d]/g, '').slice(0, 6);
-      if (selectedPriceEl) selectedPriceEl.textContent = getActiveAmountLabel();
-      updatePayButtonLabel();
-    });
-  }
 
   if (phoneInput) {
     phoneInput.addEventListener('input', () => {
@@ -2755,22 +2699,6 @@ initDownloadLinks();
       planId: selectedPlanId,
       reference
     };
-
-    if (plan && plan.type === 'custom') {
-      const rawCustom = (customAmountInput.value || '').trim();
-      if (!/^\d+$/.test(rawCustom)) {
-        showStatus('error', 'Please enter a whole rupee amount between ₹1 and ₹5,00,000.');
-        customAmountInput.focus();
-        return;
-      }
-      const rupees = Number.parseInt(rawCustom, 10);
-      if (rupees < 1 || rupees > 500000) {
-        showStatus('error', 'Custom payment amount must be between ₹1 and ₹5,00,000.');
-        customAmountInput.focus();
-        return;
-      }
-      payload.customAmount = rupees;
-    }
 
     isProcessing = true;
     updatePayButtonLabel();
@@ -2928,7 +2856,7 @@ initDownloadLinks();
         {
           heading: '2. Dealer Services & Payments',
           bullets: [
-            'Inquiry Booking (₹99), Dealer Access Pass (₹199), Annual Pro Dealer Pass (₹299 / 1 Year), Featured Listing (₹499), and Custom Order / Invoice Payments (₹1 – ₹5,00,000) are billed in Indian Rupees (INR).',
+            'Inquiry Booking (₹99), Dealer Access Pass (₹199), Annual Pro Dealer Pass (₹299 / 1 Year), and Featured Listing (₹499) are billed in Indian Rupees (INR).',
             'Users must provide accurate full name, email address, and valid 10-digit Indian mobile number while completing checkout.',
             'Fraudulent listings, misrepresented vehicle documents, or unauthorized chargebacks may lead to immediate suspension of dealer access.'
           ]
@@ -2962,7 +2890,7 @@ initDownloadLinks();
           bullets: [
             'Duplicate payment debited for the same order or service plan.',
             'Payment deducted from your bank/UPI account but the order failed to verify or service was not delivered within 48 hours.',
-            'Cancellation of a custom spare parts order requested before dispatch confirmation from the seller/yard.'
+            'Service plan cancellation requested prior to activation or inquiry processing.'
           ]
         },
         {
@@ -2985,9 +2913,9 @@ initDownloadLinks();
           ]
         },
         {
-          heading: '2. Physical Auto Parts & Custom Orders',
+          heading: '2. Physical Auto Parts & Vehicle Deliveries',
           bullets: [
-            'Dispatch Timeline: Verified spare parts orders are typically inspected, packed, and dispatched within 2–4 business days from the respective seller or dismantling yard.',
+            'Dispatch Timeline: Verified spare parts orders arranged via sellers are typically inspected, packed, and dispatched within 2–4 business days from the respective seller or dismantling yard.',
             'Delivery Coverage: Pan-India shipping via trusted surface transport, parcel carriers, and automotive logistics partners (estimated 3–10 business days depending on city and part weight).',
             'Heavy Assemblies & Damaged Vehicles: Engines, gearboxes, body shells, and total-loss/salvage vehicles are shipped via dedicated transport carriers or buyer-arranged pickup as agreed in the order reference.'
           ]
